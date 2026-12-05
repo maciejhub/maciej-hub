@@ -17,20 +17,12 @@
 <h3>kliknij ten napis aby zacząć ładować rzucać mandarynki do kibla: THE GRA</h3>
 </button>
 <script>
-let thing = "https://turbowarp.org/1235471141/embed?addons=pause";
-let played1 = JSON.parse(localStorage.gamesPlayed);
-if (played1[3] == 1) {
-  document.getElementById("playcounter").innerText = "Grałeś w rzucać mandarynki do kibla: THE GRA " + played1[3] + " raz!";
-} else {
-  document.getElementById("playcounter").innerText = "Grałeś w rzucać mandarynki do kibla: THE GRA " + played1[3] + " razy!";
-}
-function redirect() {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[3] = parseInt(played[3]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played))
-  window.location.href = thing;
-}
-if (localStorage.quest == "nRM") {
-  thing = "https://turbowarp.org/1235471141/embed?addons=pause&size=482x362"
-}
+let link = "https://turbowarp.org/1235471141/embed?addons=pause";
+let game_name = "rzucać mandarynki do kibla: THE GRA";
+let played_number = 3;
+let quest_id = "RM";
+let item_id = "XXX";
 </script>
+<script src="script.js"></script>
+</body>
+</html>

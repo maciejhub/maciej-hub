@@ -9,56 +9,56 @@ const ikons = {
       "name": "Ikon z gwiazdką",
       "icon": "/ikony/star.png",
       "price": "75",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "pubikon",
       "name": "Ikon z napisem maciej pub",
       "icon": "/ikony/pubikon.png",
       "price": "5",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "plikon",
       "name": "Ikon z okazji dnia niepodległości",
       "icon": "/ikony/plikon.png",
       "price": "5",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "bdikon",
       "name": "Ikon z okazji pierwszej rocznicy maciej hub",
       "icon": "/ikony/bdikon.png",
       "price": "25",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "znikon",
       "name": "Ikon z tłem gier zepsuć nokie",
       "icon": "/ikony/znikon.png",
       "price": "10",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "rmikon",
       "name": "Ikon z tłem rzucać mandarynki do kibla: the gra",
       "icon": "/ikony/rmikon.png",
       "price": "20",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "ogikon",
       "name": "Ikon z tłem oryginalnego zdjęcia",
       "icon": "/ikony/ogikon.png",
       "price": "15",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "randomikon",
       "name": "Zawsze losowy ikon od tych kupionych",
       "icon": "sklepzdjecia/dice.png",
       "price": "5",
-      "type": "ikon"
+      "type": "hidden"
     },
     {
       "id": "gmac",
@@ -82,6 +82,9 @@ const update_price_text = new Event('updatePriceText');
 
 async function show_items() {
   ikons["stuff"].forEach(function (info) {
+    if (info["type"] == "hidden") {
+      return;
+    }
     let item = get("shop_item").cloneNode(true);
     let stuff_inside = item.querySelector("div")
     let price_text = stuff_inside.querySelectorAll("button")[1].querySelector("b")
@@ -140,7 +143,7 @@ async function show_items() {
         price_text.innerText = "Kupione, możliwe że nie zadziała od razu";
         await sleep(1000);
         if (info["type"] == "ikon") {
-          update_price_text.ignore = info["id"]
+          update_price_text.ignore = info["id"];
           document.dispatchEvent(update_price_text);
           price_text.innerText = "Kliknij aby przestać używać";
         } else {
@@ -149,7 +152,7 @@ async function show_items() {
       } else {
         price_text.innerText = "Masz za mało tokenów";
         await sleep(1000);
-        price_text.innerText = `${info["price"]} tokenów`;
+        price_text.innerText = `${info["price"]} ${give_token_string(info["price"])}`;
       }
     });
   });
@@ -160,7 +163,16 @@ show_items();
 function openshop() {
 	if (animationhappening == false) {
 		showpopup();
-    document.getElementById("shop").style.display = "initial";
-		document.getElementById("popuptext").innerHTML = "SKLEP<br><br>";
+    get("shop").style.display = "initial";
+    get("popuptext").innerHTML = "SKLEP<br><br>";
+    console.log(`${get("shop").querySelector("div").scrollWidth} vs ${get("shop").querySelector("div").clientWidth}`)
+    if (get("shop").querySelector("div").scrollWidth == get("shop").querySelector("div").clientWidth) {
+      get("shop").querySelector("div").style.justifyContent = "center";
+    }
+    get("shop").querySelector("div").addEventListener("wheel", (e) => {
+      e.preventDefault();
+      get("shop").querySelector("div").scrollLeft += e.deltaY;
+      get("shop").querySelector("div").scrollLeft += e.deltaX;
+    });
 	}
 }

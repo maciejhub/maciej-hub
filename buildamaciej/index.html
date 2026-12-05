@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+     <meta charset="UTF-8">
+    <meta name="description" content="Witaj w mojej ultra sigma stronie">
+    <title>maciej hub</title>
+    <link href="/style2.css" rel="stylesheet" type="text/css" media="all">
+    <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+<link rel="shortcut icon" href="/favicons/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="maciej hub" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- possible content values: default, black or black-translucent -->
+<meta name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent">
+    <meta content="maciej hub" property="og:title" />
+<meta content="Wideo na maciej hub" property="og:description" />
+<meta content="https://maciej.pub/wideo" property="og:url" />
+<meta content="https://maciej.pub/ikon.png" property="og:image" />
+<meta content="#222222" data-react-helmet="true" name="theme-color" />
+  </head>
+<body>
+    <div id="topthing">
+        <div class="center">
+            <img id="topicon" src="" width=200>
+            <hr width="100%;" color="#38393f" size="3">
+            <br>
+            <hr width="100%;" color="#38393f" size="3">
+        </div>
+    </div>
+
+    <div id="shop-thing" style="display: none;" class="shop-thing">
+    <div id="shop_item">
+        <div style="display: none; margin-left: 10px; flex-direction: column; align-items: center; height: 25%; width: 5em;">
+            <button class="casinoitems">
+                <div style="font-size: 0.7em; line-height: 1.3;">??</div>
+                <img width="57%"><br>
+            </button>
+            <button class="centerpopupbutton" style="width: 100%; margin-top: 5px;">
+                <b style="font-size: 80%;">?? tokenów</b>
+            </button>
+        </div>
+    </div>
+    </div>
+
+    <div class="linebreak"></div>
+    <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div style="display: flex; justify-content: center; gap: 10px; align-items: center;">
+            <div style="display: inline-block; font-size: 80%;" id="plus"></div><button id="tokencounter" style="display: inline-block; cursor: auto;" class="centerpopupbutton">Ilość tokenów</button>
+            <button style="display: inline-block;" onclick="open_shop()" class="centerpopupbutton">Kup (za tokeny) i zmień części ikony</button>
+        </div>
+        <div id="preview_icon" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="position: absolute; display: grid;"></div></div>
+        <button style="display: inline-block; margin-top: 1rem;" onclick="set_icon()" class="centerpopupbutton">Ustaw i zapisz ikon</button>
+    </div>
+
+    <iframe src="/bottomthing" height="200px" frameborder="0" width="100%"></iframe>
+    <script src="/universal_functions.js?"></script>
+    <script src="/topthingscript.js?2"></script>
+    <script src="items.js"></script>
+    <script src="everything_else.js"></script>
+    <script src="popup_handler.js"></script>
+</body>

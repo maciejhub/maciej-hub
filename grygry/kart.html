@@ -23,26 +23,12 @@
 </div>
 -->
 <script>
-let thing1 = "https://turbowarp.org/1235420078/embed?addons=pause";
-let thing2 = "https://turbowarp.org/1235420078/embed?addons=pause&size=640x360";
-let played1 = JSON.parse(localStorage.gamesPlayed);
-if (played1[5] == 1) {
-  document.getElementById("playcounter").innerHTML = "Grałeś w <i style='color: black;'>censored</i> KART " + played1[5] + " raz!";
-} else {
-  document.getElementById("playcounter").innerHTML = "Grałeś w <i style='color: black;'>censored</i> KART " + played1[5] + " razy!";
-}
-function redirect(which) {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[5] = parseInt(played[5]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played))
-  if (which == "1") {
-    window.location.href = thing1;
-  } else if (which == "2") {
-    window.location.href = thing2;
-  }
-}
-if (localStorage.quest == "nKRT") {
-  thing1 = "https://turbowarp.org/1235420078/embed?addons=pause&size=482x362";
-  thing2 = "https://turbowarp.org/1235420078/embed?addons=pause&size=642x362"
-}
+let link = "https://turbowarp.org/1235420078/embed?addons=pause";
+let game_name = "<i style='color: black;'>censored</i> KART";
+let played_number = 5;
+let quest_id = "KRT";
+let item_id = "XXX";
 </script>
+<script src="script.js"></script>
+</body>
+</html>

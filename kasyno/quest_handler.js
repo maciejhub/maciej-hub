@@ -2,12 +2,12 @@ let quests = {
   stuff: [
     {
       "id": "S",
-      "name": "Dostań mniej niż 1 sekundę 5 razy w maciej hub speedrun",
+      "name": "Dostań wynik mniejszy niż 1 sekundę 5 razy w maciej hub speedrun",
       "tokens": "3"
     },
     {
       "id": "RM",
-      "name": "Dostań 4+ mandarynki w rzucać mandarynki do kibla: THE GRA",
+      "name": "Traf 4+ mandarynki do kibla w rzucać mandarynki do kibla: THE GRA",
       "tokens": "3"
     },
     {
@@ -17,20 +17,60 @@ let quests = {
     },
     {
       "id": "AS",
-      "name": "Dostań 20+ na 3 piosenkach w asmr bułka: THE GRA",
+      "name": "Dostań wynik 20+ na 3 piosenkach w asmr bułka: THE GRA",
       "tokens": "3"
     },
     {
       "id": "KRT",
-      "name": "Dostań 13+ mystery boxów w <i style=\"color: black;\">censored</i> KART",
+      "name": "Zbierz 13+ mystery boxów w <i style=\"color: black;\">censored</i> KART",
       "tokens": "3"
     },
     {
       "id": "ZNS",
-      "name": "Zniszcz 40+ nokii w zepsuć nokie SIMULATOR",
+      "name": "Zniszcz razem 40+ nokii w zepsuć nokie SIMULATOR",
       "tokens": "3"
     }
   ]
+}
+
+let weekly_quests =  {
+  stuff: [
+    {
+      "id": "ZNS",
+      "number": "250",
+      "name": "Zniszcz razem {number} nokii w zepsuć nokie SIMULATOR",
+      "max_daily_progress": "50",
+      "tokens": "20"
+    },
+    {
+      "id": "RM",
+      "number": "30",
+      "name": "Traf {number} mandarynek do kibla w rzucać mandarynki do kibla: THE GRA",
+      "max_daily_progress": "6",
+      "tokens": "20"
+    },
+    {
+      "id": "KRT",
+      "number": "175",
+      "name": "Zbierz {number} mystery boxów w <i style=\"color: black;\">censored</i> KART",
+      "max_daily_progress": "35",
+      "tokens": "20"
+    },
+    {
+      "id": "MCC",
+      "number": "10000",
+      "name": "Wydaj {number} maciejów w maciej clicker",
+      "max_daily_progress": "2000",
+      "tokens": "20"
+    }
+  ]
+}
+
+if (isNaN(localStorage.dailyQuestsLeft) || parseInt(localStorage.dailyQuestsLeft) < 0) {
+  localStorage.setItem("dailyQuestsLeft", 1);
+}
+if (!localStorage.dailyQuestsLeft) {
+  localStorage.setItem("dailyQuestsLeft", 1);
 }
 
 function indexOfQuest(string) {
@@ -44,7 +84,6 @@ function indexOfQuest(string) {
       }
     }
   });
-  console.log(i)
   return i;
 }
 
@@ -56,11 +95,22 @@ if (localStorage.quest) {
   localStorage.setItem("quest", "nS")
 }
 
-if (localStorage.lastDayBeen != date) {
-  get("questamount").innerText = "Zostały ci 2 misje dzisiaj";
-  localStorage.setItem("questsDoneToday", 0);
+let today = new Date();
+today.setHours(0, 0, 0, 0);
+
+if (localStorage.lastDayBeen) {
+  if (!isNaN(parseInt(localStorage.lastDayBeen.toString()))) {
+    localStorage.setItem("lastDayBeen", today.toString());
+  }
 }
-localStorage.setItem("lastDayBeen", date);
+
+if (localStorage.lastDayBeen !== today.toString()) {
+  let last_date_been = new Date(localStorage.lastDayBeen);
+  let days_passed = Math.round((today - last_date_been) / (86400000));
+  localStorage.setItem("dailyQuestsLeft", parseInt(localStorage.dailyQuestsLeft) + days_passed);
+}
+localStorage.setItem("lastDayBeen", today.toString());
+
 if (localStorage.questsDoneToday == undefined) {
   localStorage.setItem("questsDoneToday", 0);
 }
@@ -70,50 +120,38 @@ if (localStorage.questsDone == undefined) {
 if (localStorage.questsDone == 0 && localStorage.quest == "nS") {
   localStorage.setItem("quest", "nRM");
 }
-if (parseInt(localStorage.questsDoneToday) == 0) {
-  get("questamount").innerText = "Zostały ci 2 misje dzisiaj";
-} else if (parseInt(localStorage.questsDoneToday) == 1) {
-  get("questamount").innerText = "Została ci 1 misja dzisiaj";
-} else if (parseInt(localStorage.questsDoneToday) == 2) {
-  get("questamount").innerText = "Skończyłeś wszystkie swoje misje dzisiaj. Wróć jutro na kolejne";
-}
 
-function getnewquesttype() {
+function getnewquesttype(quest_array) {
   let prevtype = indexOfQuest(current_quest());
-  let type = prevtype
-  type += getRandomInt(2) + 1
-  if (type > quests["stuff"].length - 1) {
-    type -= quests["stuff"].length;
+  let type = prevtype;
+  type += getRandomInt(2) + 1;
+  if (type > quest_array["stuff"].length - 1) {
+    type -= quest_array["stuff"].length;
   }
   if (type < 0) {
-    type += quests["stuff"].length;
+    type += quest_array["stuff"].length;
   }
-  return "n" + quests["stuff"][type]["id"]
+  return "n" + quest_array["stuff"][type]["id"];
 }
 async function checkforcompletedquest() {
   if (localStorage.quest.substring(0, 1) == "c") {
     let oldtokens = tokens;
     hidepopup();
-    plusanimation2(oldtokens, oldtokens + 3);
+    plusanimation2(oldtokens, oldtokens + 5);
     await sleep(2300);
     animationhappening = false;
-    tokens += 2;
     localStorage.setItem("quest", localStorage.quest.replace("c", "?"));
     await sleep(400);
     localStorage.setItem("questsDoneToday", parseInt(localStorage.questsDoneToday) + 1);
+    localStorage.setItem("dailyQuestsLeft", parseInt(localStorage.dailyQuestsLeft) - 1);
+    get("questamount").innerText = `${give_token_string(localStorage.dailyQuestsLeft, "Została", "Zostało", "Zostały")} ci ${localStorage.dailyQuestsLeft} ${give_token_string(localStorage.dailyQuestsLeft, "misja", "misji", "misje")} ${give_token_string(localStorage.dailyQuestsLeft, "normalna", "normalnych", "normalne")}`;
     localStorage.setItem("questsDone", parseInt(localStorage.questsDoneToday) + 1);
-    if (parseInt(localStorage.questsDoneToday) > 1) {
-      get("questtitle").innerText = "Nie ma misji";
-      get("questamount").innerText = "Skończyłeś wszystkie swoje misje dzisiaj. Wróć jutro na kolejne";
-    } else {
-      get("questamount").innerText = "Została ci 1 misja dzisiaj";
-    }
     get("questfinished").innerText = "Kliknij na nową misję";
     get("questtitle").innerText = "Nie ma misji";
   } else if (localStorage.quest.substring(0, 1) == "?") {
-    if (localStorage.questsDoneToday != 2) {
-      localStorage.setItem("quest", getnewquesttype());
-      get("questtitle").innerText = quests["stuff"][indexOfQuest(current_quest())]["name"];
+    if (localStorage.dailyQuestsLeft > 0) {
+      localStorage.setItem("quest", getnewquesttype(quests));
+      get("questtitle").innerHTML = quests["stuff"][indexOfQuest(current_quest())]["name"];
       await sleep(100);
       get("questfinished").innerText = "Nie skończone";
     } else {
@@ -132,12 +170,17 @@ function openquests() {
     showpopup();
     get("questpopup").style.display = "initial";
     get("popuptext").innerHTML = "Misje<br>";
-    if (localStorage.questsDoneToday == 2) {
+    if (localStorage.dailyQuestsLeft == 0) {
+      localStorage.setItem("quest", `?${current_quest()}`);
       get("questtitle").innerText = "Nie ma misji";
       get("questfinished").innerText = "Kliknij na nic";
-      return
+      get("questamount").innerText = `Zostało ci 0 misji normalnych. Jutro dostaniesz następną`;
+      return;
     }
-    get("questtitle").innerText = quests["stuff"][indexOfQuest(current_quest())]["name"];
+    if (isNaN(localStorage.dailyQuestsLeft)) {
+      localStorage.setItem("dailyQuestsLeft", 1)
+    }
+    get("questtitle").innerHTML = quests["stuff"][indexOfQuest(current_quest())]["name"];
     if (localStorage.quest.substring(0, 1) == "n") {
       get("questfinished").innerText = "Nie skończone";
     } else if ((localStorage.quest.substring(0, 1) == "?")) {
@@ -146,5 +189,128 @@ function openquests() {
     } else if (localStorage.quest.substring(0, 1) == "c") {
       get("questfinished").innerText = "Skończone, kliknij";
     }
+    get("questamount").innerText = `${give_token_string(localStorage.dailyQuestsLeft, "Została", "Zostało", "Zostały")} ci ${localStorage.dailyQuestsLeft} ${give_token_string(localStorage.dailyQuestsLeft, "misja", "misji", "misje")} ${give_token_string(localStorage.dailyQuestsLeft, "normalna", "normalnych", "normalne")}`;
   }
 }
+
+if (!localStorage.weeklyQuest) {
+  localStorage.setItem("weeklyQuest", JSON.stringify({ "id": "ZNS", "status": "uncompleted", "progress": "0", "date_started": date, "last_date_progressed": "XXX"}));
+}
+let weekly_quest = JSON.parse(localStorage.weeklyQuest);
+if (weekly_quest["id"] == "XXX") {
+  localStorage.setItem("weeklyQuest", JSON.stringify({ "id": "ZNS", "status": "uncompleted", "progress": "0", "date_started": date, "last_date_progressed": "XXX" }));
+}
+weekly_quest = JSON.parse(localStorage.weeklyQuest);
+
+if (!localStorage.weeklyQuestsDone) {
+  localStorage.setItem("weeklyQuestsDone", 0);
+}
+
+let quests_selected = "daily";
+
+function change_quest_type() {
+  if (quests_selected == "daily") {
+    get("weekly_quests").style.display = "none";
+    get("daily_quests").style.display = "inline";
+    openquests();
+  } else {
+    get("weekly_quests").style.display = "inline";
+    get("daily_quests").style.display = "none";
+
+    let current_date = new Date();
+    current_date.setHours(0, 0, 0, 0);
+
+    let start_date = new Date();
+    start_date.setHours(0, 0, 0, 0);
+    if (current_date.getDate() < parseInt(weekly_quest["date_started"])) {
+      start_date.setMonth(start_date.getMonth() - 1)
+    }
+    start_date.setDate(parseInt(weekly_quest["date_started"]));
+
+    let end_date = new Date();
+    end_date.setHours(0, 0, 0, 0);
+    if (current_date.getDate() < parseInt(weekly_quest["date_started"])) {
+      end_date.setMonth(end_date.getMonth() - 1)
+    }
+    end_date.setDate(start_date.getDate() + 7);
+
+    let days_until_next = Math.round((end_date - current_date) / (86400000));
+
+    if (days_until_next < 1) {
+      let type = weekly_quests["stuff"].findIndex(quest => quest["id"] === weekly_quest["id"]); // sets type to index of current weekly quest
+      type += getRandomInt(2);
+      if (type > weekly_quests["stuff"].length - 1) {
+        type -= weekly_quests["stuff"].length;
+      }
+      if (type < 0) {
+        type += weekly_quests["stuff"].length;
+      }
+      console.log(type)
+      weekly_quest["id"] = weekly_quests["stuff"][type]["id"];
+
+      weekly_quest["status"] = "uncompleted";
+      weekly_quest["progress"] = "0";
+      weekly_quest["date_started"] = date;
+      weekly_quest["last_date_progressed"] = "XXX";
+
+      days_until_next = 7;
+    }
+
+    let quest_data = weekly_quests["stuff"].find(thing => thing["id"] === weekly_quest["id"]);
+
+    if (days_until_next === 1) {
+      get("weekly_quests").querySelector("div").innerHTML = `Dostaniesz nową tygodniową misję za 1 dzień`;
+    } else {
+      get("weekly_quests").querySelector("div").innerHTML = `Dostaniesz nową tygodniową misję za ${days_until_next} dni`;
+    }
+
+    get("weekly_quests").querySelector("span").innerHTML = quest_data["name"].replace("{number}", quest_data["number"]);
+
+    if (weekly_quest["status"] !== "claimed" && parseInt(weekly_quest["progress"]) >= parseInt(quest_data["number"])) {
+      weekly_quest["status"] = "completed";
+    }
+    if (weekly_quest["status"] === "claimed") {
+      get("weekly_quests").querySelectorAll("span")[1].innerHTML = `Skończone`;
+    } else if (weekly_quest["status"] === "completed") {
+      get("weekly_quests").querySelectorAll("span")[1].innerHTML = `Kliknij aby skończyć`;
+    } else {
+      get("weekly_quests").querySelectorAll("span")[1].innerHTML = `${weekly_quest["progress"]}/${quest_data["number"]}`;
+    }
+    get("weekly_quests").getElementsByClassName("bar")[0].style.width = `${weekly_quest["progress"] / quest_data["number"] * 100}%`;
+
+    if (weekly_quest["last_date_progressed"] != current_date.getDate() && parseInt(weekly_quest["progress"]) < parseInt(quest_data["number"])) {
+      get("weekly_quests").innerHTML = get("weekly_quests").innerHTML.replace("{max_daily_progress}", quest_data["max_daily_progress"]);
+    } else {
+      get("weekly_quests").innerHTML = get("weekly_quests").innerHTML.replace("{max_daily_progress}", "0");
+    }
+
+    get("weekly_quests").querySelector("button").addEventListener("click", async function () {
+      if (weekly_quest["status"] == "completed") {
+        let oldtokens = tokens;
+        hidepopup();
+        plusanimation2(oldtokens, oldtokens + 20);
+        await sleep(2300);
+        animationhappening = false;
+        weekly_quest["status"] = "claimed";
+        localStorage.setItem("weeklyQuest", JSON.stringify(weekly_quest));
+        get("weekly_quests").querySelectorAll("span")[1].innerHTML = `Skończone`;
+        await sleep(400);
+      }
+    });
+    localStorage.setItem("weeklyQuest", JSON.stringify(weekly_quest));
+  }
+}
+
+get("daily_quests_button").addEventListener("click", function () {
+  get("weekly_quests_button").style.opacity = "0.5";
+  get("daily_quests_button").style.opacity = "1";
+  quests_selected = "daily";
+  change_quest_type();
+});
+
+get("weekly_quests_button").addEventListener("click", function () {
+  get("daily_quests_button").style.opacity = "0.5";
+  get("weekly_quests_button").style.opacity = "1";
+  quests_selected = "weekly";
+  change_quest_type();
+});

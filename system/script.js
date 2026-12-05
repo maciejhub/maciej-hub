@@ -11,16 +11,17 @@ async function renderdirectory(path) {
     document.getElementById("basefile2").remove();
   }
 
+  // this part is commented cause i think i pasted it from ai and i need to change it for icon_builder and i forgot how it works
   let current = file_system;
-  let parts = path.split("/").filter(p => p);
+  let parts = path.split("/").filter(p => p); // filter removes empty items
 
-  for (let part of parts) {
+  for (let part of parts) { // forEach basically
     current = current.contents.find(item => item.name === part);
     if (!current) {
       return;
     }
   }
-  parts.pop()
+  parts.pop() // removes last item in parts
 
   if (directory !== "/") {
     if (directory !== "") {

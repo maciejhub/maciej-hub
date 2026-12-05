@@ -11,30 +11,140 @@ display_mode.addEventListener('change', function () {
 
 let path = window.location.pathname;
 window.parent.postMessage(window.location.pathname);
-let tokens2 = parseInt(localStorage.casinoTokens)
+let tokens2 = parseInt(localStorage.casinoTokens);
+
+const old_icon_shop = {
+  "stuff": [
+    {
+      "id": "star",
+      "price": "75"
+    },
+    {
+      "id": "pubikon",
+      "price": "5"
+    },
+    {
+      "id": "plikon",
+      "price": "5",
+    },
+    {
+      "id": "bdikon",
+      "price": "25",
+    },
+    {
+      "id": "znikon",
+      "price": "10"
+    },
+    {
+      "id": "rmikon",
+      "price": "20"
+    },
+    {
+      "id": "ogikon",
+      "price": "15"
+    },
+    {
+      "id": "randomikon",
+      "price": "5"
+    },
+  ]
+}
+
+if (localStorage.boughtItems) {
+  let boughtItems = JSON.parse(localStorage.boughtItems);
+  let refund_amount = 0;
+  let for_deletion = [];
+  boughtItems.forEach(function (item) {
+    if (old_icon_shop["stuff"].find(tung => tung["id"] == item)) {
+      let omg = old_icon_shop["stuff"].find(tung => tung["id"] == item);
+      console.log(boughtItems.indexOf(item))
+      refund_amount += parseInt(omg["price"]);
+      for_deletion.push(item);
+    }
+  });
+  if (refund_amount > 0) {
+    createnewpopup("tokenpopup", `System kupowania ikonów został zmieniony, więc zostało ci zwrócone ${refund_amount} tokenów. Teraz się kupuje części ikony w build-a-maciej.`, "");
+    for_deletion.forEach(function (skibidi) {
+      boughtItems.splice(boughtItems.indexOf(skibidi), 1);
+    });
+    localStorage.setItem("boughtItems", JSON.stringify(boughtItems))
+    localStorage.casinoTokens = parseInt(localStorage.casinoTokens) + refund_amount;
+  }
+}
+
+function change_icon(icon_container, ikon_array) {
+  icon_container.querySelector("div").innerHTML = "";
+  let bg = document.createElement("img")
+  bg.src = `/ikony/bg/${ikon_array[2]}.png`;
+  if (ikon_array[2].includes("nothing")) {
+    bg.src = "/ikony/nothing.png";
+  }
+  bg.style.width = "14rem";
+  bg.style.gridArea = "1 / 1"; // this grid idea is taken from ai
+  bg.style.pointerEvents = "none";
+
+  let text = document.createElement("img");
+  text.src = `/ikony/text/${ikon_array[1]}.png`;
+  if (ikon_array[1].includes("nothing")) {
+    text.src = "/ikony/nothing.png";
+  }
+  text.style.width = "12.3rem";
+  text.style.gridArea = "1 / 1";
+  text.style.justifySelf = "center";
+  text.style.transform = "translateY(8.8rem)";
+  text.style.pointerEvents = "none";
+
+  let maciej = document.createElement("img");
+  maciej.src = `/ikony/maciej/${ikon_array[0]}.png`;
+  if (ikon_array[0].includes("nothing")) {
+    maciej.src = "/ikony/nothing.png";
+  }
+  maciej.style.width = "14rem";
+  maciej.style.gridArea = "1 / 1";
+  maciej.style.pointerEvents = "none";
+
+  let deco = document.createElement("img");
+  deco.src = `/ikony/deco/${ikon_array[3]}.png`;
+  if (ikon_array[3].includes("nothing")) {
+    deco.src = "/ikony/nothing.png";
+  }
+  deco.style.width = "14rem";
+  deco.style.gridArea = "1 / 1";
+  deco.style.pointerEvents = "none";
+  deco.style.zIndex = "1";
+
+  icon_container.querySelector("div").appendChild(bg);
+  icon_container.querySelector("div").appendChild(maciej);
+  icon_container.querySelector("div").appendChild(text);
+  icon_container.querySelector("div").appendChild(deco);
+}
+
 if (!localStorage.ikonpng) {
   localStorage.setItem("ikonpng", "/ikon.png");
 }
-if (localStorage.ikonpng == "/premiumikon.png") {
-  localStorage.setItem("ikonpng", "/starikon.png")
-}
-let icon = localStorage.ikonpng
-if (localStorage.ikonpng == "/randomikon.png") {
-  let icons = ["ogikon", "rmikon", "star", "znikon", "bdikon", "pubikon"]
-  icons.forEach(function (icon) {
-    if (!localStorage.boughtItems.includes(icon)) {
-      icons.splice(icons.indexOf(icon), 1)
+let icon = localStorage.ikonpng;
+
+function isJSON(string) {
+    try {
+        JSON.parse(string);
+        return true;
+    } catch (e) {
+        return false;
     }
-  });
-  icon = `/${icons[Math.floor(Math.random() * icons.length)]}.png`;
 }
-if (document.getElementById("topthing")) { // <a style='margin-left: 7px;' id='icon_builder/' href='/icon_builder/'>Build-a-maciej</a>
-    document.getElementById("topthing").innerHTML = `<div style='margin-bottom: -1.6rem; font-size: 1rem;' class=center><img id='topicon' src='/ikony${icon}' style='width: 14rem; margin-top: 1rem;'><hr width='100%' color='#38393f' size='3'><div style='font-size: 1.7rem'><div style='margin: 1rem; transform: translateY(0.2rem);' id='topthingthings'><a style='margin-left: 7px;' id='wiersz' href='/wiersz'>Wiersz</a><a style='margin-left: 7px;' id='extra' href='/extra'>Różne fajne rzeczy</a><a style='margin-left: 7px;' id='gry/' href='/gry/'>Fajne gry</a><a style='margin-left: 7px;' id='kasyno/' href='/kasyno'>Kasyno</a><a style='margin-left: 7px;' id='system/' href='/system/'>Ciekawy system</a></div><hr width='100%;' color='#38393f' size='3'><i style='color: gray;'> NAD TYM SĄ PRZYCISKI DO PRZYCIŚNIĘCIA</i></div></div><br>`
+
+if (!isJSON(localStorage.ikonpng)) {
+  localStorage.setItem("ikonpng", JSON.stringify(["normal_maciej", "normal_text", "normal_bg", "nothing_deco"]));
+}
+
+if (document.getElementById("topthing")) {
+  document.getElementById("topthing").innerHTML = `<div style='margin-bottom: -1.6rem; font-size: 1rem;' class=center><div style="display: flex; justify-content: center;"><div id="topicon_container" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="position: absolute; display: grid;"></div></div></div><hr width='100%' color='#38393f' size='3'><div style='font-size: 1.7rem'><div style='margin: 1rem; transform: translateY(0.2rem);' id='topthingthings'><a style='margin-left: 7px;' id='wiersz' href='/wiersz'>Wiersz</a><a style='margin-left: 7px;' id='extra' href='/extra'>Różne fajne rzeczy</a><a style='margin-left: 7px;' id='gry/' href='/gry/'>Fajne gry</a><a style='margin-left: 7px;' id='kasyno/' href='/kasyno'>Kasyno</a><a style='margin-left: 7px;' id='system/' href='/system/'>Ciekawy system</a><a style='margin-left: 7px;' id='buildamaciej/' href='/buildamaciej/'>Build-a-maciej</a></div><hr width='100%;' color='#38393f' size='3'><i style='color: gray;'> NAD TYM SĄ PRZYCISKI DO PRZYCIŚNIĘCIA</i></div></div><br>`; // topicon_container used to use justify-self but that didn't work on gecko so i had to create a new div around it with justify-content
   if (document.getElementById(path.substring(1, path.length))) {
     document.getElementById(path.substring(1, path.length)).remove();
   } else {
     console.log("id " + window.location.pathname + " doesn't exist");
   }
+  change_icon(get("topicon_container"), JSON.parse(localStorage.ikonpng));
 } else {
   console.log("no topthing");
 }
@@ -120,8 +230,6 @@ document.addEventListener("visibilitychange", function () {
 function removeTags(str) {
   return str.replace(/<[^>]+>/g, "");
 }
-let popupnumber = 0;
-let lastpopupid;
 
 setTimeout(function () {
   document.querySelectorAll("iframe").forEach(async function (iframe) {
@@ -138,9 +246,10 @@ setTimeout(function () {
       let frame_document = iframe.contentWindow.document
       let version_text = frame_document.getElementById("version_text")
       frame_document.getElementById("licenses").addEventListener("click", function () {
-        createnewpopup("licensepopup", `<iframe src='/iframes/licenses.html' scrolling='yes' id='versionthing' frameborder='0'></iframe>`, "", "false");
-        get("licensepopup").querySelector("iframe").style.width = `${get("licensepopup").clientWidth}px`
-        get("licensepopup").querySelector("iframe").style.height = `${get("licensepopup").querySelector("iframe").clientHeight + 75}px`
+        window.location.href = "/licenses";
+        //createnewpopup("licensepopup", `<iframe src='/licenses.html' scrolling='yes' id='versionthing' frameborder='0'></iframe>`, "", "false");
+        //get("licensepopup").querySelector("iframe").style.width = `${get("licensepopup").clientWidth}px`
+        //get("licensepopup").querySelector("iframe").style.height = `${get("licensepopup").querySelector("iframe").clientHeight + 75}px`
       });
       version_text.innerText = `wersja ${manifest_ver}${allVersions[allVersions.length - 1].split(" ")[0]}`;
       version_text.addEventListener("click", function () {

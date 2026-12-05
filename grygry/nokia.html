@@ -26,30 +26,11 @@
  -->
 <script>
 let link = "https://turbowarp.org/1235410477/embed?addons=pause";
-let last_width_digit = 0;
-let last_height_digit = 0;
-let played1 = JSON.parse(localStorage.gamesPlayed);
-if (played1[2] == 1) {
-  document.getElementById("playcounter").innerText = "Grałeś w zepsuć nokie SIMULATOR " + played1[2] + " raz!";
-} else {
-  document.getElementById("playcounter").innerText = "Grałeś w zepsuć nokie SIMULATOR " + played1[2] + " razy!";
-}
-function redirect(which) {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[2] = parseInt(played[2]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played));
-  if (which == "1") {
-    window.location.href = `${link}&size=48${last_width_digit}x36${last_height_digit}`
-  } else if (which == "2") {
-    window.location.href = `${link}&size=64${last_width_digit}x36${last_height_digit}`
-  }
-}
-if (JSON.parse(localStorage.boughtItems).includes("gold")) {
-  last_height_digit = 2;
-}
-if (localStorage.quest == "nZNS") {
-  last_width_digit = 2;
-}
+let game_name = "zepsuć nokie SIMULATOR";
+let played_number = 2;
+let quest_id = "ZNS";
+let item_id = "gold";
 </script>
+<script src="script.js"></script>
 </body>
 </html>

@@ -15,22 +15,13 @@
 <h2>asmr bułka: THE GRA</h2>
 <h3>kliknij ten napis aby zacząć ładować asmr bułka: THE GRA</h3>
 </button>
-</div>
 <script>
-let thing = "https://turbowarp.org/1235469979/embed?addons=pause";
-let played1 = JSON.parse(localStorage.gamesPlayed);
-if (played1[4] == 1) {
-  document.getElementById("playcounter").innerHTML = "Grałeś w asmr bułka: THE GRA " + played1[4] + " raz!";
-} else {
-  document.getElementById("playcounter").innerHTML = "Grałeś w asmr bułka: THE GRA " + played1[4] + " razy!";
-}
-function redirect() {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[4] = parseInt(played[4]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played))
-  window.location.href = thing;
-}
-if (localStorage.quest == "nAS") {
-  thing = "https://turbowarp.org/1235469979/embed?addons=pause&size=482x362"
-}
+let link = "https://turbowarp.org/1235469979/embed?addons=pause";
+let game_name = "asmr bułka: THE GRA";
+let played_number = 4;
+let quest_id = "AS";
+let item_id = "XXX";
 </script>
+<script src="script.js"></script>
+</body>
+</html>

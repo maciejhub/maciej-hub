@@ -17,17 +17,12 @@
 <h3>kliknij ten napis aby zacząć ładować skibidi toilet or creeper: the gra</h3>
 </button>
 <script>
-let thing = "https://turbowarp.org/1235474567/embed?addons=pause";
-let played1 = JSON.parse(localStorage.gamesPlayed);
-if (played1[1] == 1) {
-  document.getElementById("playcounter").innerText = "Grałeś w skibidi toilet or creeper: the gra " + played1[1] + " raz!";
-} else {
-  document.getElementById("playcounter").innerText = "Grałeś w skibidi toilet or creeper: the gra " + played1[1] + " razy!";
-}
-function redirect() {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[1] = parseInt(played[1]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played))
-  window.location.href = thing;
-}
+let link = "https://turbowarp.org/1235474567/embed?addons=pause";
+let game_name = "skibidi toilet or creeper: the gra";
+let played_number = 1;
+let quest_id = "XXX";
+let item_id = "XXX";
 </script>
+<script src="script.js"></script>
+</body>
+</html>

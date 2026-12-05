@@ -22,39 +22,7 @@
 <meta content="https://maciejhub.github.io/ikon.png" property="og:image" />
 <meta content="#222222" data-react-helmet="true" name="theme-color" />
 <style>
-.shop-thing {
-    scrollbar-width: auto;
-    scrollbar-gutter: stable both-edges;
-    overflow-x: scroll;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 0.25rem;
-    padding-right: 0.5rem;
-}
 
-/* this stuff is so the scrollbar doesnt disappear */
-.shop-thing::-webkit-scrollbar {
-  height: 1.1rem;
-  display: block;
-  margin-top: 5px;
-}
-
-.shop-thing::-webkit-scrollbar-track {
-  background: #292929;
-  border-radius: 0.5rem;
-}
-
-.shop-thing::-webkit-scrollbar-thumb {
-  background: #191919;
-  border-radius: 0.5rem;
-  border: 3px solid #292929;
-}
-
-.shop-thing::-webkit-scrollbar-thumb:hover {
-  background: #151515;
-}
 
 .whitecontainer {
     background-color: transparent;
@@ -77,21 +45,6 @@
 
 .whitecontainer img {
     position: relative;
-}
-
-.casinoitems {
-    background-color: #292929;
-    padding: 5px;
-    font-size: 1.5rem;
-    color: #ffffff;
-    border: 7px solid #191919;
-    bottom: 20px;
-    cursor: pointer;
-    width: 110%;
-    height: 40vh;
-    max-height: 12rem;
-    line-height: 150%;
-    margin-right: 0.25rem;
 }
 
 @media (orientation: portrait) {
@@ -120,13 +73,21 @@
     }
 }
 
-
+.progress {
+    margin-left: 10px;
+    height: 7px;
+    background-color: #191919;
+}
+.bar {
+    height: 7px;
+    background-color: #292929;
+}
 </style>
   </head>
 <body>
     <div id="topthing">
         <div class="center">
-        <img id="topicon" src="/ikony/ikon.png" width=200>
+        <img id="topicon" src="" width=200>
         <hr width="100%;" color="#38393f" size="3">
         <hr width="100%;" color="#38393f" size="3">
         </div>
@@ -165,15 +126,32 @@
             </div>
             <div id="questpopup">
                 <br>
+                    <button id="daily_quests_button" class="centerpopupbutton">Misje normalne</button>
+                    <button id="weekly_quests_button" style="opacity: 0.5;" class="centerpopupbutton">Misje tygodniowe</button>
+                <hr style="margin-top: 0.2rem;" width="90%" color="#38393f" size="3">
+                <div id="daily_quests">
                 <div style="line-height: 65%;">
-                <div style="font-size: 90%; line-height: 100%;" id="questamount">Zostały ci 2 misje dzisiaj</div><br>
+                <div style="font-size: 0.7em; line-height: 100%;" id="questamount">Została ci 1 misja normalna</div><br>
                 </div>
-                <button onclick="checkforcompletedquest()" class="questbutton"><span id="questtitle">Żadne imie</span><br><br><span id="questfinished">Nie wiem</span><span style="float: right;">+3 tokeny</span></button>
+                <button onclick="checkforcompletedquest()" class="questbutton"><span id="questtitle">Żadne imie</span><br><br><span id="questfinished">Nie wiem</span><span style="float: right;">+5 tokenów</span></button>
+                </div>
+                <div style="display: none;" id="weekly_quests">
+                    <div style="font-size: 0.7em; margin-bottom: -1rem;">Dostaniesz nową tygodniową misję za ${time_until_next} dni</div><br>
+                    <button class="questbutton" style="padding-top: 1rem; padding-bottom: 1rem; padding-right: 1rem; width: 18rem;">
+                        <span>Nazwa tygodniowej misji</span><br><br>
+                        <div class="progress" style="position: relative; height: 1.5rem; margin-left: 6px; padding-right: 0.2em; padding-left: 0.2em; align-items: center; display: flex;">
+                          <div class="bar" style="width: 0%; height: 1rem;"></div>
+                          <span style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; font-size: 0.7em; display: flex; align-items: center; justify-content: center;">X/X</span>
+                        </div>
+                        <br><div style="text-align: center;">+20 tokenów</div>
+                    </button>
+                    <div style="font-size: 0.5em; margin-top: 0.8em; margin-bottom: -2.5rem;">Dzisiaj możesz jeszcze dodać {max_daily_progress} do tej misji</div><br>
+                </div>
             </div>
             <div id="helppopup">
                 <br>
                 <div style="line-height: 65%;">
-                <div style="font-size: 90%; line-height: 100%;" id="questamount">2 takie same zdjęcia = 1 token</div><br>
+                <div style="font-size: 90%; line-height: 100%;">2 takie same zdjęcia = 1 token</div><br>
                 <span style="width: 7rem; margin-left: 10px; margin-right: 10px;" id='item10'><img style="width: 7rem;" src=kasynozdjecie/1.png></span><span style="width: 7rem; margin-right: 15px;" id='item11'><img style="width: 7rem;" src=kasynozdjecie/1.png></span><div style="line-height: 120%; font-size: 4rem;">+1</div>
                 </div>
             </div>

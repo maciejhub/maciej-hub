@@ -26,32 +26,12 @@ function sleep(ms) { // stolen
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function give_token_string(tokens) {
-  let token_string = "tokenów"
-  let lastnumintokens = parseInt(tokens.toString().charAt(tokens.toString().length - 1));
-  if (tokens < 20 && tokens > 10 || (tokens > 1 && lastnumintokens == 1)) {
-    token_string = "tokenów";
-  } else {
-    if (lastnumintokens == 4 || lastnumintokens == 3 || lastnumintokens == 2) {
-      token_string = "tokeny";
-    } else {
-      token_string = "tokenów";
-    }
-
-    if (tokens == 1) {
-      token_string = "token";
-    }
-  }
-  return token_string;
-}
-
 async function plusanimation2(oldtokens, newtokens) {
   animationhappening = true;
   let difference = newtokens - oldtokens;
   if (difference == 0) {
     difference = "Nic";
   }
-  let lastnumintokens = parseInt(oldtokens.toString().charAt(oldtokens.toString().length - 1));
   await sleep(500);
   document.getElementById("plus").style.marginRight = "10px";
   if (difference.toString().includes("-") || difference == "Nic") {
@@ -61,8 +41,7 @@ async function plusanimation2(oldtokens, newtokens) {
   }
 
   await sleep(1000);
-  lastnumintokens = parseInt(newtokens.toString().charAt(newtokens.toString().length - 1));
-  let token_string = give_token_string(newtokens)
+  let token_string = give_token_string(newtokens, "token", "tokenów", "tokeny");
 
   get("tokencounter").innerHTML = `${newtokens} ${token_string}`;
   await sleep(800);
@@ -196,7 +175,7 @@ function updateeverything() {
   if (animationhappening == false) {
     localStorage.setItem("casinoTokens", tokens);
 
-    get("tokencounter").innerText = `${localStorage.casinoTokens} ${give_token_string(localStorage.casinoTokens)}`;
+    get("tokencounter").innerText = `${localStorage.casinoTokens} ${give_token_string(localStorage.casinoTokens, "token", "tokenów", "tokeny")}`;
   }
     setTimeout(updateeverything, 100);
 }
@@ -280,27 +259,6 @@ if (localStorage.sessions) {
     }
 }
 
-let difference = tokens - localStorage.casinoPreviousTokens;
-
-async function plusanimation() {
-  let lastnumintokens = parseInt(localStorage.casinoPreviousTokens.charAt(localStorage.casinoPreviousTokens.toString().length - 1));
-  get("tokencounter").innerText = `${localStorage.casinoPreviousTokens} ${give_token_string(localStorage.casinoPreviousTokens)}`;
-  await sleep(500);
-  document.getElementById("plus").style.marginRight = "10px";
-  document.getElementById("plus").innerHTML = " +" + difference;
-  await sleep(1000);
-  updateeverything();
-  await sleep(800);
-  document.getElementById("plus").innerHTML = "";
-  document.getElementById("plus").style.marginRight = "0px";
-  updateeverything();
-}
-
-if (difference != 0) {
-  plusanimation();
-} else {
-  updateeverything();
-}
 function setprevtokens() {
   localStorage.setItem("casinoPreviousTokens", tokens);
 }
@@ -312,3 +270,5 @@ window.addEventListener("pagehide", setprevtokens);
 if (isNaN(tokens2)) {
   window.location.reload();
 }
+
+updateeverything();

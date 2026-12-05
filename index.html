@@ -26,7 +26,7 @@
   </head>
 <body>
 <div class=center>
-  <img id="topicon" src="ikony/ikon.png" style='width: 14rem; margin-top: 1rem;'><br>
+     <div style="display: flex; justify-content: center;"><div id="topicon_container" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="position: absolute; display: grid;"></div></div></div>
     <hr style="margin-top: 5px; margin-bottom: -5px;" width="100%;" color="#38393f" size="3">
     <div style="min-height: 5em; display: flex; justify-content: center;">
     <div style="font-size: 1.7rem; margin-top: 1.2rem;"><button style="margin: 1px;" id="button" class="button" onclick="clickbutton()"><b>Okej, rozumiem</b></button></div>
@@ -54,5 +54,6 @@
         function clickbutton2() {
           window.location.href = "wiersz";
         }
+        change_icon(get("topicon_container"), JSON.parse(localStorage.ikonpng));
         </script>
 </body>

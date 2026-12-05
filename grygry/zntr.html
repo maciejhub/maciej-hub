@@ -28,11 +28,8 @@
         <div style="margin-top: 20px"></div>
         <script>
             let thing = "/r/zntr";
-            let played1 = JSON.parse(localStorage.gamesPlayed);
             function redirect() {
-                let played = JSON.parse(localStorage.gamesPlayed);
-                played[1] = parseInt(played[1]) + 1;
-                localStorage.setItem("gamesPlayed", JSON.stringify(played));
+              // this used to have code to add +1 to the gamesPlayed for skibidi toilet or creeper: the gra (this has been here for almost a year)
                 let a = document.createElement("a");
                 a.href = "/r/zntr";
                 a.target = "_blank";

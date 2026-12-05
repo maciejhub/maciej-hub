@@ -16,18 +16,12 @@
 <h3>kliknij ten napis aby zacząć ładować zepsuc nokie TYCOON</h3>
 </button>
 <script>
-let thing = "https://turbowarp.org/1235473043/embed?addons=pause";
-let played1 = JSON.parse(localStorage.gamesPlayed);
-document.getElementById("playcounter").innerText = "Grałeś w zepsuć nokie TYCOON " + played1[6] + " razy!"
-function redirect() {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[6] = parseInt(played[6]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played))
-  window.location.href = thing;
-}
-if (localStorage.quest == "nZNT") {
-  thing = "https://turbowarp.org/1235473043/embed?addons=pause&size=482x362"
-}
-const array = [document.body.scrollHeight, "nokiatycoon"];
-window.parent.postMessage(array);
+let link = "https://turbowarp.org/1235473043/embed?addons=pause";
+let game_name = "zepsuć nokie TYCOON";
+let played_number = 6;
+let quest_id = "ZNT";
+let item_id = "XXX";
 </script>
+<script src="script.js"></script>
+</body>
+</html>

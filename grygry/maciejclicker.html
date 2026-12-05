@@ -16,20 +16,12 @@
 <h3>kliknij ten napis aby zacząć ładować maciej clicker</h3>
 </button>
 <script>
-let thing = "https://turbowarp.org/1235476073/embed?addons=pause";
-let played1 = JSON.parse(localStorage.gamesPlayed);
-if (played1[0] == 1) {
-  document.getElementById("playcounter").innerText = "Grałeś w maciej clicker " + played1[0] + " raz!";
-} else {
-  document.getElementById("playcounter").innerText = "Grałeś w maciej clicker " + played1[0] + " razy!";
-}
-function redirect() {
-  let played = JSON.parse(localStorage.gamesPlayed);
-  played[0] = parseInt(played[0]) + 1;
-  localStorage.setItem("gamesPlayed", JSON.stringify(played))
-  window.location.href = thing;
-}
-if (JSON.parse(localStorage.boughtItems).includes("gmac")) {
-thing = "https://turbowarp.org/1235476073/embed?addons=pause&size=482x362";
-}
+let link = "https://turbowarp.org/1235476073/embed?addons=pause";
+let game_name = "maciej clicker";
+let played_number = 0;
+let quest_id = "MCC";
+let item_id = "gmac";
 </script>
+<script src="script.js"></script>
+</body>
+</html>

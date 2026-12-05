@@ -60,6 +60,9 @@ Najlepiej to działa w Chrome (nie na iOS), ale jeżeli chcesz na swojej przegl�
         <div style="margin-bottom: 1rem;"></div>
         <div id="version"></div>
       </div>
+      <div hidden id="Ladybird">
+          hejka :3 fajnie że jesteś na ladybird ale pwa jeszcze nie ma
+      </div>
       <script src="https://unpkg.com/bowser@2/es5.js"></script>
       <script src="/universal_functions.js"></script>
 <script>
@@ -144,14 +147,16 @@ if (is_pwa) {
 } else {
   let content = "other";
   if (os == "iOS") {
-    content = "iOS"
+    content = "iOS";
   } else {
     if (os == "Android" && browser == "Firefox") {
-      content = "FirefoxAndroid"
+      content = "FirefoxAndroid";
     } else if (browser == "Chrome") {
-      content = "Chrome"
+      content = "Chrome";
+    } else if (browser == "Ladybird") {
+      content = "Ladybird"
     } else {
-      content = "other"
+      content = "other";
     }
   }
   get(content).hidden = false;
