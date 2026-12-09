@@ -50,7 +50,7 @@ const old_icon_shop = {
   ]
 }
 
-if (localStorage.boughtItems && window.location.pathname == "/buildamaciej/" || localStorage.boughtItems && window.location.pathname == "/kasyn/") {
+if (localStorage.boughtItems && window.location.pathname == "/buildamaciej/" || localStorage.boughtItems && window.location.pathname == "/kasyno/") {
   let boughtItems = JSON.parse(localStorage.boughtItems);
   let refund_amount = 0;
   let for_deletion = [];

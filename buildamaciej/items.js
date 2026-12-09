@@ -194,7 +194,14 @@ const items =
           "icon": "/ikony/deco/water_deco.png",
           "price": "10",
           "type": "ikon"
-        }
+        },
+        //{
+        //  "id": "gold_deco",
+        //  "name": "Złoty filter nad ikoną",
+        //  "icon": "/ikony/deco/gold_deco.png",
+        //  "price": "10",
+        //  "type": "ikon"
+        //}
       ]
     }
   ]

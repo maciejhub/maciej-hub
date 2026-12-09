@@ -71,7 +71,7 @@ if (same_uncompleted_quests === true) { // i dont konw what im doing with this h
   }
 }
 if (daily_quest_id() === "S") {
-  same_uncompleted_quests = true;
+  same_uncompleted_quests = false;
 }
 
 let new_code_field = undefined;
@@ -195,7 +195,6 @@ async function checkcode(input, do_stupid_things) {
     }
     weekly_quest["last_date_progressed"] = new Date().getDate();
     localStorage.setItem("weeklyQuest", JSON.stringify(weekly_quest));
-    localStorage.setItem("quest", localStorage.quest.replace("n", "c"));
     input.value = "";
   }
 

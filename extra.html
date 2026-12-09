@@ -61,12 +61,18 @@
             <a href="znnhd">zepsuć nokie SIMULATOR HD (nie działają tu misję)</a>
             <div class="linebreak"></div>
             <a href="cytaty">cytaty o życiu (na polski)</a>
+            <div class="linebreak"></div>
+            <button onclick="open_fuck()" class="button">Przenieś dane ze starej domeny (maciejhub.github.io)</button>
         </div>
     </div>
 <script src="/universal_functions.js?"></script>
 <script src="topthingscript.js?2"></script>
 <script src="https://unpkg.com/bowser@2/es5.js"></script>
 <script>
+
+function open_fuck() {
+  createnewpopup("fuck", "maciej hub ma nową domenę! Teraz zamiast <a href='https://maciejhub.github.io'>maciejhub.github.io</a> jest <a href='https://maciej.pub'>maciej.pub</a>. Czy chcesz przenieść danę ze starej domeny?", "<button class='centerpopupbutton' onclick='fuck()'>Tak</button>")
+}
 
 function sleep(ms) { // stolen
     return new Promise(resolve => setTimeout(resolve, ms));
