@@ -73,50 +73,61 @@ if (localStorage.boughtItems && window.location.pathname == "/buildamaciej/" || 
 }
 
 function change_icon(icon_container, ikon_array) {
-  icon_container.querySelector("div").innerHTML = "";
-  let bg = document.createElement("img")
-  bg.src = `/ikony/bg/${ikon_array[2]}.png`;
-  if (ikon_array[2].includes("nothing")) {
-    bg.src = "/ikony/nothing.png";
-  }
-  bg.style.width = "14rem";
-  bg.style.gridArea = "1 / 1"; // this grid idea is taken from ai
-  bg.style.pointerEvents = "none";
+  // i tried to make what was here earlier better with qwen3.5-9b and it made something mid that didnt even work so i just fixed it myself
+  const wrapper = icon_container.querySelector("div");
+  wrapper.innerHTML = "";
+  wrapper.style.position = "relative";
+  wrapper.style.isolation = "isolate";
+  wrapper.style.width = "14rem";
+  wrapper.style.height = "14rem";
 
-  let text = document.createElement("img");
-  text.src = `/ikony/text/${ikon_array[1]}.png`;
-  if (ikon_array[1].includes("nothing")) {
-    text.src = "/ikony/nothing.png";
-  }
-  text.style.width = "12.3rem";
-  text.style.gridArea = "1 / 1";
-  text.style.justifySelf = "center";
-  text.style.transform = "translateY(8.8rem)";
-  text.style.pointerEvents = "none";
+  const sorted_ikon_array = [ikon_array[2], ikon_array[0], ikon_array[1], ikon_array[3]]; // this is done because html2canvas likes it this way
 
-  let maciej = document.createElement("img");
-  maciej.src = `/ikony/maciej/${ikon_array[0]}.png`;
-  if (ikon_array[0].includes("nothing")) {
-    maciej.src = "/ikony/nothing.png";
-  }
-  maciej.style.width = "14rem";
-  maciej.style.gridArea = "1 / 1";
-  maciej.style.pointerEvents = "none";
+  sorted_ikon_array.forEach(name => {
+    const type = name.split("_")[1].replace(".png", "");
+    const img = document.createElement("img");
 
-  let deco = document.createElement("img");
-  deco.src = `/ikony/deco/${ikon_array[3]}.png`;
-  if (ikon_array[3].includes("nothing")) {
-    deco.src = "/ikony/nothing.png";
-  }
-  deco.style.width = "14rem";
-  deco.style.gridArea = "1 / 1";
-  deco.style.pointerEvents = "none";
-  deco.style.zIndex = "1";
+    if (name.includes("random")) {
+      let bought_parts = JSON.parse(localStorage.bought_icon_parts);
+      console.log(bought_parts)
+      let my_parts = [];
+      bought_parts.forEach(function (id) {
+        if (id.includes(type) && !id.includes("random")) {
+          my_parts.push(id);
+        }
+      });
+      console.log(my_parts)
+      if (type == "deco") {
+        if (!JSON.stringify(my_parts).includes("nothing")) {
+          my_parts.push(`nothing_${type}`);
+        }
+      } else {
+        if (!JSON.stringify(my_parts).includes("normal")) {
+          my_parts.push(`normal_${type}`, `nothing_${type}`);
+        }
+      }
+      let random_id = my_parts[Math.floor(Math.random() * my_parts.length)];
+      console.log(`/ikony/${type}/${random_id}.png`)
+      img.src = random_id.includes("nothing") ? "/ikony/nothing.png" : `/ikony/${type}/${random_id}.png`;
+    } else {
+      // this is just an if else (made by haiku 5.5)
+      img.src = name.includes("nothing") ? "/ikony/nothing.png" : `/ikony/${type}/${name}.png`;
+    }
+    img.style.position = "absolute";
+    img.style.top = "0";
+    img.style.left = "0";
+    img.style.width = "14rem";
+    img.style.pointerEvents = "none";
 
-  icon_container.querySelector("div").appendChild(bg);
-  icon_container.querySelector("div").appendChild(maciej);
-  icon_container.querySelector("div").appendChild(text);
-  icon_container.querySelector("div").appendChild(deco);
+    if (type === "text") {
+      img.style.width = "12.3rem";
+      img.style.top = "8.8rem";
+      img.style.left = "50%";
+      img.style.transform = "translateX(-50%)";
+    }
+
+    wrapper.appendChild(img);
+  });
 }
 
 if (!localStorage.ikonpng) {
@@ -138,7 +149,7 @@ if (!isJSON(localStorage.ikonpng)) {
 }
 
 if (document.getElementById("topthing")) {
-  document.getElementById("topthing").innerHTML = `<div style='margin-bottom: -1.6rem; font-size: 1rem;' class=center><div style="display: flex; justify-content: center;"><div id="topicon_container" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="position: absolute; display: grid;"></div></div></div><hr width='100%' color='#38393f' size='3'><div style='font-size: 1.7rem'><div style='margin: 1rem; transform: translateY(0.2rem);' id='topthingthings'><a style='margin-left: 7px;' id='wiersz' href='/wiersz'>Wiersz</a><a style='margin-left: 7px;' id='extra' href='/extra'>Różne fajne rzeczy</a><a style='margin-left: 7px;' id='gry/' href='/gry/'>Fajne gry</a><a style='margin-left: 7px;' id='kasyno/' href='/kasyno'>Kasyno</a><a style='margin-left: 7px;' id='system/' href='/system/'>Ciekawy system</a><a style='margin-left: 7px;' id='buildamaciej/' href='/buildamaciej/'>Build-a-maciej</a></div><hr width='100%;' color='#38393f' size='3'><i style='color: gray;'> NAD TYM SĄ PRZYCISKI DO PRZYCIŚNIĘCIA</i></div></div><br>`; // topicon_container used to use justify-self but that didn't work on gecko so i had to create a new div around it with justify-content
+  document.getElementById("topthing").innerHTML = `<div style='margin-bottom: -1.6rem; font-size: 1rem;' class=center><div style="display: flex; justify-content: center;"><div id="topicon_container" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="display: grid;"></div></div></div><hr width='100%' color='#38393f' size='3'><div style='font-size: 1.7rem'><div style='margin: 1rem; transform: translateY(0.2rem);' id='topthingthings'><a style='margin-left: 7px;' id='wiersz' href='/wiersz'>Wiersz</a><a style='margin-left: 7px;' id='extra' href='/extra'>Różne fajne rzeczy</a><a style='margin-left: 7px;' id='gry/' href='/gry/'>Fajne gry</a><a style='margin-left: 7px;' id='kasyno/' href='/kasyno'>Kasyno</a><a style='margin-left: 7px;' id='system/' href='/system/'>Ciekawy system</a><a style='margin-left: 7px;' id='buildamaciej/' href='/buildamaciej/'>Build-a-maciej</a></div><hr width='100%;' color='#38393f' size='3'><i style='color: gray;'> NAD TYM SĄ PRZYCISKI DO PRZYCIŚNIĘCIA</i></div></div><br>`; // topicon_container used to use justify-self but that didn't work on gecko so i had to create a new div around it with justify-content
   if (document.getElementById(path.substring(1, path.length))) {
     document.getElementById(path.substring(1, path.length)).remove();
   } else {
@@ -244,14 +255,31 @@ setTimeout(function () {
       iframe.style.overflow = "hidden";
       iframe.scrollable = "no";
       let frame_document = iframe.contentWindow.document
-      let version_text = frame_document.getElementById("version_text")
+      let version_text = frame_document.getElementById("version_text");
+      let version = `${allVersions[allVersions.length - 1].split(" ")[0]}`;
+      let string = `wersja ${manifest_ver}${version}`;
+      if (!localStorage.lastVersionSeen) {
+        localStorage.setItem("lastVersionSeen", version);
+      }
+      if (version != localStorage.lastVersionSeen) {
+        let old_array = localStorage.lastVersionSeen.split(".");
+        let new_array = version.split(".");
+        if (new_array[0] > old_array[0]) {
+          string = `Nowa duża wersja! Kliknij aby sprawdzić`;
+        } else if (new_array[1] > old_array[1]) {
+          string = `Nowa mała wersja! Kliknij aby sprawdzić`;
+        } else if (new_array[2] > old_array[2]) {
+          string = `Nowa malutka wersja! Kliknij aby sprawdzić`;
+        }
+      }
+      localStorage.setItem("lastVersionSeen", version);
       frame_document.getElementById("licenses").addEventListener("click", function () {
         window.location.href = "/licenses";
         //createnewpopup("licensepopup", `<iframe src='/licenses.html' scrolling='yes' id='versionthing' frameborder='0'></iframe>`, "", "false");
         //get("licensepopup").querySelector("iframe").style.width = `${get("licensepopup").clientWidth}px`
         //get("licensepopup").querySelector("iframe").style.height = `${get("licensepopup").querySelector("iframe").clientHeight + 75}px`
       });
-      version_text.innerText = `wersja ${manifest_ver}${allVersions[allVersions.length - 1].split(" ")[0]}`;
+      version_text.innerText = string;
       version_text.addEventListener("click", function () {
         createnewpopup("versionpopup", "<iframe src='/iframes/versionthing' style='margin-left: 1rem; margin-right: 1rem;' scrolling='yes' id='versionthing' frameborder='0'></iframe>", "");
         get("versionpopup").querySelector("iframe").style.width = `${get("versionpopup").clientWidth - 20}px`

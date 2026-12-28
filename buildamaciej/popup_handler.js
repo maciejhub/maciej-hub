@@ -1,7 +1,7 @@
 let shop_directory = "contents";
 
 if (!localStorage.bought_icon_parts) {
-  localStorage.setItem("bought_icon_parts", JSON.stringify(["normal_maciej", "normal_text", "normal_bg", "nothing_maciej", "nothing_text", "nothing_bg", "nothing_deco"]));
+  localStorage.setItem("bought_icon_parts", JSON.stringify([]));
 }
 
 if (!isJSON(localStorage.ikonpng)) {
@@ -14,7 +14,7 @@ const update_price_text = new Event('updatePriceText');
 
 function enter_folder(folder, popupnumber) { // honestly i barely know how this works but it works just dont look at it im just doing whatever and seeing if it does the thing
   let shop_thing = get("shop-thing").cloneNode(true);
-  if (folder !== items) {
+  if (folder !== items) { // makes wstecz
     let item = get("shop_item").cloneNode(true);
     let stuff_inside = item.querySelector("div");
     let price_text = stuff_inside.querySelectorAll("button")[1].querySelector("b")
@@ -34,19 +34,20 @@ function enter_folder(folder, popupnumber) { // honestly i barely know how this 
   }
   folder["contents"].forEach(function (info) {
     let item = get("shop_item").cloneNode(true);
-    let stuff_inside = item.querySelector("div")
-    let price_text = stuff_inside.querySelectorAll("button")[1].querySelector("b")
+    let stuff_inside = item.querySelector("div");
+    let price_text = stuff_inside.querySelectorAll("button")[1].querySelector("b");
     stuff_inside.style.display = "flex";
     stuff_inside.style.marginRight = "1.5rem";
     stuff_inside.querySelector("button").querySelector("img").src = info["icon"];
-    if (info["icon"].includes("nothing.png")) {
-      stuff_inside.querySelector("button").querySelector("img").remove();
-    }
+
+
     stuff_inside.querySelector("button").querySelector("div").innerHTML = info["name"];
-    if (info["type"] == "folder") {
+
+    let is_folder = info["type"] == "folder";
+    if (is_folder) {
       price_text.innerHTML = "Otwórz";
     } else {
-      if (bought_icon_parts.includes(info["id"]) || info["id"].includes("normal") || info["id"].includes("nothing")) {
+      if (bought_icon_parts.includes(info["id"]) || info["id"].includes("normal") || info["price"] == 0) {
         if (ikonpng.includes(info["id"])) {
           price_text.innerHTML = `Używane`;
         } else {
@@ -70,7 +71,7 @@ function enter_folder(folder, popupnumber) { // honestly i barely know how this 
         get(`popup_content${popupnumber}`).appendChild(shop_thing);
         shop_thing.style.display = "flex";
       } else {
-        if (bought_icon_parts.includes(info["id"])) {
+        if (bought_icon_parts.includes(info["id"]) && info["price"] == 0) {
           if (!ikonpng.includes(info["id"])) {
             if (info["id"].includes("maciej")) {
               ikonpng[0] = info["id"];
@@ -92,7 +93,16 @@ function enter_folder(folder, popupnumber) { // honestly i barely know how this 
             add_tokens(parseInt(`-${info["price"]}`))
             bought_icon_parts.push(info["id"]);
             localStorage.setItem("bought_icon_parts", JSON.stringify(bought_icon_parts));
-            price_text.innerHTML = `Kliknij aby zacząć używać`;
+            if (info["id"].includes("maciej")) {
+              ikonpng[0] = info["id"];
+            } else if (info["id"].includes("text")) {
+              ikonpng[1] = info["id"];
+            } else if (info["id"].includes("bg")) {
+              ikonpng[2] = info["id"];
+            } else if (info["id"].includes("deco")) {
+              ikonpng[3] = info["id"];
+            }
+            price_text.innerHTML = `Używane`;
 
             update_price_text.ignore = info["id"];
             document.dispatchEvent(update_price_text);
@@ -136,4 +146,41 @@ function set_icon() {
   change_icon(get("topicon_container"), ikonpng);
   localStorage.setItem("ikonpng", JSON.stringify(ikonpng));
 }
+
 change_icon(get("preview_icon"), ikonpng);
+
+function download_icon() {
+  let fake_preview_icon = get("preview_icon").cloneNode(true);
+  if (window.screen.width > 256) {
+    fake_preview_icon.style.backgroundColor = "#222222";
+    fake_preview_icon.style.width = "256px";
+    fake_preview_icon.style.height = "256px";
+    fake_preview_icon.querySelector("div").style.width = "256px";
+    fake_preview_icon.querySelector("div").style.height = "256px";
+    fake_preview_icon.querySelectorAll("img").forEach(function (thing) {
+      if (thing.style.width === "14rem") {
+        thing.style.width = "256px";
+      } else {
+        thing.style.width = "228px";
+        thing.style.top = "161px";
+      }
+    });
+  }
+  window.scrollTo(0, 0);
+  document.body.appendChild(fake_preview_icon);
+  html2canvas(fake_preview_icon, { scale: 1 }).then(
+    function (canvas) {
+      fake_preview_icon.remove();
+      canvas.style.marginBottom = "-1rem";
+      let popupnumber = createnewpopup("shoppopup", "", "<button class='centerpopupbutton'>Pobierz</button>");
+      get(`popup_content${popupnumber}`).appendChild(canvas);
+      get(`secondpopupbutton${popupnumber}`).querySelector("button").onclick = () => {
+        const link = document.createElement('a');
+        link.download = "Mój ikon.png";
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        link.remove()
+      };
+    }
+  );
+}

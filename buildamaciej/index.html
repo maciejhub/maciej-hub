@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-status-bar-style"
     content="black-translucent">
     <meta content="maciej hub" property="og:title" />
-<meta content="Wideo na maciej hub" property="og:description" />
-<meta content="https://maciej.pub/wideo" property="og:url" />
+<meta content="Build-a-maciej na maciej hub" property="og:description" />
+<meta content="https://maciej.pub/buildamaciej" property="og:url" />
 <meta content="https://maciej.pub/ikon.png" property="og:image" />
 <meta content="#222222" data-react-helmet="true" name="theme-color" />
   </head>
@@ -43,6 +43,7 @@
             <button class="centerpopupbutton" style="width: 100%; margin-top: 5px;">
                 <b style="font-size: 80%;">?? tokenów</b>
             </button>
+
         </div>
     </div>
     </div>
@@ -53,8 +54,13 @@
             <div style="display: inline-block; font-size: 80%;" id="plus"></div><button id="tokencounter" style="display: inline-block; cursor: auto;" class="centerpopupbutton">Ilość tokenów</button>
             <button style="display: inline-block;" onclick="open_shop()" class="centerpopupbutton">Kup (za tokeny) i zmień części ikony</button>
         </div>
-        <div id="preview_icon" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="position: absolute; display: grid;"></div></div>
-        <button style="display: inline-block; margin-top: 1rem;" onclick="set_icon()" class="centerpopupbutton">Ustaw i zapisz ikon</button>
+        <div id="preview_icons" style="display: flex; justify-content: center; gap: 10px; align-items: center;">
+            <div id="preview_icon" style="margin-top: 1rem; width: 14rem; height: 14rem;"><div style="position: absolute; display: grid; isolation: isolate;"></div></div>
+        </div>
+        <div style="flex-direction: row; gap: 10px;">
+            <button style="display: inline-block; margin-top: 1rem;" onclick="set_icon()" class="centerpopupbutton">Ustaw i zapisz ikon</button>
+            <button style="display: inline-block;" onclick="download_icon()" class="centerpopupbutton">Pobierz jako zdjęcie</button>
+        </div>
     </div>
 
     <iframe src="/bottomthing" height="200px" frameborder="0" width="100%"></iframe>
@@ -62,5 +68,6 @@
     <script src="/topthingscript.js?2"></script>
     <script src="items.js"></script>
     <script src="everything_else.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.5/dist/html2canvas.min.js"></script> <!-- library to save an element as an image file -->
     <script src="popup_handler.js"></script>
 </body>

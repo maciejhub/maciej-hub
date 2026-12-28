@@ -49,6 +49,13 @@ const items =
           "type": "ikon"
         },
         {
+          "id": "random_text",
+          "name": "Losowy napis od tych co masz kupione",
+          "icon": "/misc_images/dice.png",
+          "price": "0",
+          "type": "ikon"
+        },
+        {
           "id": "nothing_text",
           "name": "Bez napisu",
           "icon": "/misc_images/close.png",
@@ -102,6 +109,13 @@ const items =
           "name": "Latający maciej z ikony aplikacji",
           "icon": "/ikony/maciej/flying_maciej.png",
           "price": "10",
+          "type": "ikon"
+        },
+        {
+          "id": "random_maciej",
+          "name": "Losowy maciej od tych co masz kupione",
+          "icon": "/misc_images/dice.png",
+          "price": "0",
           "type": "ikon"
         },
         {
@@ -161,6 +175,13 @@ const items =
           "type": "ikon"
         },
         {
+          "id": "random_bg",
+          "name": "Losowe tło od tych co masz kupione",
+          "icon": "/misc_images/dice.png",
+          "price": "0",
+          "type": "ikon"
+        },
+        {
           "id": "nothing_bg",
           "name": "Bez tła",
           "icon": "/misc_images/close.png",
@@ -195,6 +216,13 @@ const items =
           "price": "10",
           "type": "ikon"
         },
+        {
+          "id": "random_deco",
+          "name": "Losowa dekoracja od tych co masz kupione",
+          "icon": "/misc_images/dice.png",
+          "price": "0",
+          "type": "ikon"
+        }
         //{
         //  "id": "gold_deco",
         //  "name": "Złoty filter nad ikoną",
